@@ -17,46 +17,35 @@ True при первом совпадении, иначе False после ци�
 
 
 def is_long_enough(password, min_length=8):
-    """True, если длина пароля >= min_length, иначе False.
-
-    См.: https://docs.python.org/3/library/functions.html#len
-    """
-    pass
+    return len(password) >= min_length
 
 
 def has_lowercase(password):
-    """True, если есть хотя бы одна строчная буква, иначе False.
-
-    См.: https://docs.python.org/3/library/stdtypes.html#str.islower
-    """
-    pass
-
+    for n in password:
+        if n.islower():
+            return True
+    return False
 
 def has_no_spaces(password):
-    """True, если нет пробельных символов, иначе False.
-
-    См.: https://docs.python.org/3/library/stdtypes.html#str.isspace
-    """
-    pass
+    for n in password:
+        if n.isspace():
+            return False
+    return True
 
 
 def is_alphanumeric(password):
-    """True, если каждый символ — буква или цифра. Пустая строка валидна.
 
-    См.: https://docs.python.org/3/library/stdtypes.html#str.isalnum
-    """
-    pass
+    for n in password:
+        if not n.isalnum():
+            return False
+    return True
 
 
 def starts_not_with_digit(password):
-    """True, если пароль пустой или первый символ не цифра.
-
-    См.:
-    - https://docs.python.org/3/library/stdtypes.html#str.isdigit
-    - https://docs.python.org/3/tutorial/introduction.html#strings
-    """
-    pass
-
+    for i, n in enumerate(password):
+        if i == 0 and n.isdigit():
+            return False
+    return True
 
 CASES = {
     "is_long_enough": {
