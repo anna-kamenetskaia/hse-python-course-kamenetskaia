@@ -22,26 +22,32 @@
 
 def hw_1_1_login_ok(login: str) -> bool:
     """Вернуть True, если логин от 3 до 20 символов."""
-    # TODO: реализовать
-    pass
+    return 3 <= len(login) <= 20
 
 
 def hw_1_2_age_ok(age: int) -> bool:
     """Вернуть True, если 18 <= age <= 120."""
-    # TODO: реализовать
-    pass
+    return 18 <= age <= 120
 
 
 def hw_1_3_both_ok(login: str, age: int) -> bool:
     """Вернуть True, если логин и возраст корректны."""
-    # TODO: реализовать
-    pass
+    return hw_1_1_login_ok(login) and hw_1_2_age_ok(age)
 
 
 def hw_1_4_first_error(login: str, age: int) -> str:
     """Вернуть текст первой ошибки или 'ok'."""
-    # TODO: реализовать
-    pass
+    if len(login) == 0:
+        return "empty login"
+    if len(login) < 3:
+        return "short login"
+    if len(login) > 20:
+        return "long login"
+    if age < 18:
+        return "too young"
+    if age > 120:
+        return "too old"
+    return "ok"
 
 
 # ============================================================
