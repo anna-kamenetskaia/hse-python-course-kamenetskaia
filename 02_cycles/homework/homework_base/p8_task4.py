@@ -47,6 +47,7 @@ def append_line(path: str, line: str) -> None:
 
 def first_word_counts(path: str) -> dict[str, int]:
     """{первое слово: количество строк} по непустым строкам."""
+
     lines = read_lines(path)
     counts = {}
     for line in lines:
