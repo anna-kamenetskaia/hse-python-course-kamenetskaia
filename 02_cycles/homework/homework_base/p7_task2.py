@@ -13,28 +13,27 @@
 
 
 def snapshots(n):
-    # TODO
-    pass
+    return [i for i in range(n + 1)]
+
 
 
 def multiples_of_three(n):
-    # TODO
-    pass
+    return [i for i in range(n + 1) if i % 3 == 0]
+
 
 
 def reversed_snapshots(n):
-    # TODO
-    pass
+    return [i for i in range(n, -1, -1)]
+
 
 
 def squares(n):
-    # TODO
-    pass
+    return [i * i for i in range(n + 1)]
+
 
 
 def sum_multiples_of_five(n):
-    # TODO
-    pass
+    return sum(i for i in range(n + 1) if i % 5 == 0)
 
 
 if __name__ == "__main__":
