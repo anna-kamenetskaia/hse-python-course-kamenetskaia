@@ -13,28 +13,25 @@
 
 
 def above_zero(temps):
-    # TODO
-    pass
+    return [t for t in temps if t > 0]
 
 
 def total(temps):
-    # TODO
-    pass
+    return sum(temps)
 
 
 def average(temps):
-    # TODO
-    pass
+    return sum(temps) / len(temps)
+
 
 
 def below_minus_ten(temps):
-    # TODO
-    pass
+    return sum(1 for t in temps if t < -10)
 
 
 def rounded(temps):
-    # TODO
-    pass
+    return [int(t) for t in temps]
+
 
 
 if __name__ == "__main__":
