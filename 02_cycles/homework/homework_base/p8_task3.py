@@ -54,7 +54,7 @@ def first_urgent(tasks: list[tuple[int, int, str]]) -> tuple[int | None, str | N
     for id, prior, desc in tasks:
         if "urgent" in desc:
             return (id, desc)
-    return (None, None)
+    return None, None
 
 
 def descriptions_upto(tasks: list[tuple[int, int, str]], threshold: int) -> list[str]:
