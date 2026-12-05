@@ -12,28 +12,26 @@
 
 
 def flat(grades):
-    # TODO
-    pass
+    return [grade for row in grades for grade in row]
+
 
 
 def total(grades):
-    # TODO
-    pass
+    return sum(g for row in grades for g in row)
 
 
 def maximum(grades):
-    # TODO
-    pass
+    return max(g for row in grades for g in row)
+
 
 
 def count_fives(grades):
-    # TODO
-    pass
+    return sum(1 for row in grades for g in row if g == 5)
+
 
 
 def averages(grades):
-    # TODO
-    pass
+    return [sum(row) / len(row) for row in grades]
 
 
 if __name__ == "__main__":
