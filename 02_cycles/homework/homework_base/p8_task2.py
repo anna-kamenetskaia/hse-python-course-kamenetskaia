@@ -22,32 +22,58 @@
 
 def all_tags(supplies: dict[str, set[str]]) -> set[str]:
     """Объединение всех тегов."""
-    # TODO: реализовать
-    pass
+    result = set()
+    for tags in supplies.values():
+        result |= tags
+    return result
 
 
 def common_tags(supplies: dict[str, set[str]]) -> set[str]:
     """Пересечение тегов всех поставок."""
-    # TODO: реализовать
-    pass
+    if not supplies:
+        return set()
+    sets = list(supplies.values())
+    result = sets[0].copy()
+    for s in sets[1:]:
+        result &= s
+    return result
 
 
 def most_common_tag(supplies: dict[str, set[str]]) -> tuple[str, int]:
     """Самый частый тег и число поставок с ним."""
-    # TODO: реализовать
-    pass
-
+    counts = {}
+    for tags in supplies.values():
+        for tag in tags:
+            counts[tag] = counts.get(tag, 0) + 1
+    frequent_tag = None
+    frequent_count = -1
+    for tag in sorted(counts):
+        if counts[tag] > frequent_count:
+            frequent_tag = tag
+            frequent_count = counts[tag]
+    return (frequent_tag, frequent_count)
 
 def supplies_with_fruit(supplies: dict[str, set[str]]) -> list[str]:
     """Поставки с тегом 'fruit' в порядке ключей."""
-    # TODO: реализовать
-    pass
+    result = []
+    for i, (name, tags) in enumerate(supplies.items()):
+        if "fruit" in tags:
+            result.append(name)
+    return result
 
 
 def unique_tag_counts(supplies: dict[str, set[str]]) -> dict[str, int]:
     """Сколько уникальных (только у этой поставки) тегов у каждой поставки."""
-    # TODO: реализовать
-    pass
+    result = {}
+    names = list(supplies.keys())
+    for name in names:
+        others = set()
+        for other in names:
+            if other != name:
+                others |= supplies[other]
+        unique = supplies[name] - others
+        result[name] = len(unique)
+    return result
 
 
 # ============================================================
