@@ -17,32 +17,51 @@
 
 def total_and_count(sessions: list[tuple[str, int, int]]) -> tuple[int, int]:
     """Общая длительность и число сессий."""
-    # TODO: реализовать
-    pass
+    total = 0
+    count = 0
+    for user, start, end in sessions:
+        total += end - start
+        count += 1
+    return (total, count)
 
 
 def duration_by_user(sessions: list[tuple[str, int, int]]) -> dict[str, int]:
     """Суммарная длительность по пользователям."""
-    # TODO: реализовать
-    pass
-
+    result = {}
+    for user, start, end in sessions:
+        result[user] = result.get(user, 0) + (end - start)
+    return result
 
 def short_session_users(sessions: list[tuple[str, int, int]], limit: int = 15) -> set[str]:
     """Пользователи с хотя бы одной сессией короче limit."""
-    # TODO: реализовать
-    pass
+    result = set()
+    for user, start, end in sessions:
+        if end - start < limit:
+            result.add(user)
+    return result
 
 
 def longest_session(sessions: list[tuple[str, int, int]]) -> tuple[str | None, int]:
     """Самая длинная сессия: (user, длительность)."""
-    # TODO: реализовать
-    pass
+    top_user = sessions[0][0]
+    top_dur = sessions[0][2] - sessions[0][1]
+    for user, start, end in sessions:
+        dur = end - start
+        if dur > top_dur or (dur == top_dur and user < top_user):
+            top_user = user
+            top_dur = dur
+    return top_user, top_dur
 
 
 def sessions_valid(sessions: list[tuple[str, int, int]]) -> bool:
     """True, если у всех сессий start <= end."""
-    # TODO: реализовать
-    pass
+    n = 0
+    while n < len(sessions):
+        user, start, end = sessions[i]
+        if start > end:
+            return False
+        n += 1
+    return True
 
 
 # ============================================================
