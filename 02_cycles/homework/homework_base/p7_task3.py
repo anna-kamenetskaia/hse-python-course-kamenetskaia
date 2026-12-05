@@ -12,28 +12,29 @@
 
 
 def messages(logs):
-    # TODO
-    pass
+    return [line.split(":", 1)[1] for line in logs]
+
 
 
 def levels(logs):
-    # TODO
-    pass
+    return [line.split(":")[0] for line in logs]
+
 
 
 def error_count(logs):
-    # TODO
-    pass
+    return sum(1 for line in logs if line.split(":")[0] == "ERROR")
+
 
 
 def long_messages(logs):
-    # TODO
-    pass
+    return [line.split(":", 1)[1] for line in logs if len(line.split(":", 1)[1]) >= 5]
 
 
 def has_error(logs):
-    # TODO
-    pass
+    for line in logs:
+        if line.split(":")[0] == "ERROR":
+            return True
+    return False
 
 
 if __name__ == "__main__":
