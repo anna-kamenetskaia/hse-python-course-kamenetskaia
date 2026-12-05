@@ -27,7 +27,7 @@ def next_task(tasks: list[tuple[int, int, str]]) -> tuple[int, str]:
         i_id, i_prior, i_desc = important
         if prio < i_prior or (prio == i_prior and id < i_id):
             important = task
-    return (important[0], important[2])
+    return important[0], important[2]
 
 
 def execution_order(tasks: list[tuple[int, int, str]]) -> list[int]:
