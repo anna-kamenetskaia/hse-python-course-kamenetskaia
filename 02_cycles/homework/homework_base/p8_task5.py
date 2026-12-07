@@ -57,7 +57,7 @@ def sessions_valid(sessions: list[tuple[str, int, int]]) -> bool:
     """True, если у всех сессий start <= end."""
     n = 0
     while n < len(sessions):
-        user, start, end = sessions[i]
+        user, start, end = sessions[n]
         if start > end:
             return False
         n += 1
