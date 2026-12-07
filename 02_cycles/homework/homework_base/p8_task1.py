@@ -62,7 +62,7 @@ def log_top_user(lines: list[str]) -> tuple[str, int]:
     active = first[0]
     for user in first:
         if counts[user] > counts[active]:
-            best = user
+            active = user
     return (active, counts[active])
 
 
