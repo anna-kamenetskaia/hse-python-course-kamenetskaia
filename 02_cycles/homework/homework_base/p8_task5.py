@@ -16,7 +16,7 @@
 
 
 def total_and_count(sessions: list[tuple[str, int, int]]) -> tuple[int, int]:
-    """Общая длительность и число сессий."""
+
     total = 0
     count = 0
     for user, start, end in sessions:
