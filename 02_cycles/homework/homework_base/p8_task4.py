@@ -15,17 +15,14 @@
 
 def write_lines(path: str, lines: list[str]) -> None:
     """Записать строки в файл, каждая с переводом строки."""
-    f = open(path, "w", encoding="utf-8")
-    for line in lines:
-        f.write(line + "\n")
-    f.close()
+    with open(path, "w", encoding="utf-8") as f:
+        for line in lines:
+            f.write(line + "\n")
 
 def read_lines(path: str) -> list[str]:
     """Прочитать строки файла без символов перевода строки."""
-    f = open(path, "r", encoding="utf-8")
-    result = [line.rstrip("\n") for line in f]
-    f.close()
-    return result
+    with open(path, "r", encoding="utf-8") as f:
+        return [line.rstrip("\n") for line in f]
 
 
 def count_nonempty(path: str) -> int:
@@ -40,9 +37,8 @@ def count_nonempty(path: str) -> int:
 
 def append_line(path: str, line: str) -> None:
     """Дописать строку в конец файла."""
-    f = open(path, "a", encoding="utf-8")
-    f.write(line + "\n")
-    f.close()
+    with open(path, "a", encoding="utf-8") as f:
+        f.write(line + "\n")
 
 
 def first_word_counts(path: str) -> dict[str, int]:
